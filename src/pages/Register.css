@@ -1,0 +1,328 @@
+/* Advanced Register Page Styles - Landscape/Wide Version */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 0; /* ✅ gap without forcing scroll */
+  background:
+    linear-gradient(135deg, rgba(34,34,64,0.55) 0%, rgba(76,76,120,0.45) 100%),
+    url('../src/assets/bg1.jpg') center/cover no-repeat, #667eea;
+  position: relative;
+  overflow: hidden;
+}
+
+.register-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.register-wrapper {
+  display: flex;
+  width: 97%; /* ✅ make wrapper wider */
+  max-width: 1600px; /* ✅ more width overall */
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  gap: 30px;
+}
+
+/* Left Side */
+.big-company-logo {
+  width: 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.big-logo-icon {
+  width: 260px;
+  height: 260px;
+  border-radius: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+  margin-bottom: 20px;
+}
+
+.company-logo-img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+}
+
+.big-logo-title {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg, #1f2937 0%, #4f46e5 50%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.big-logo-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+/* Right Side - Form Card */
+.register-card {
+  width: 52%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-container {
+  max-width: 700px; /* ✅ much wider */
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.5rem 1.8rem; /* ✅ slightly less vertical padding */
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px) saturate(120%);
+}
+
+/* Header */
+.register-header {
+  text-align: center;
+  margin-bottom: 15px; /* ✅ reduced to save height */
+}
+
+.register-title {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #1f2937 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.register-subtitle {
+  font-size: 0.95rem;
+  color: #000000; /* Example: green, change to any color you want */
+}
+
+/* Form Layout - Two Columns */
+.register-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* ✅ two columns */
+  gap: 12px 16px;
+}
+
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make full-width for certain fields */
+.form-group.full-width {
+  grid-column: 1 / 3;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+.form-input, 
+select.form-input {
+  color: #111 !important;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.form-input:focus, 
+select.form-input:focus {
+  border-color: #4f46e5;
+  background: #fff;
+}
+
+/* Terms checkbox */
+.terms-checkbox {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+/* Submit button */
+.submit-button {
+  grid-column: 1 / 3;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  color: #fff;
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+}
+
+.login-link {
+  grid-column: 1 / 3;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 12px;
+  color: #000000; /* Example: green, change to any color you want */
+}
+
+.login-link a {
+  color: #020263; /* Example: green, change to any color you want */
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+
+.login-link a:hover {
+  color: #05421b;
+}
+
+/* Consistent spacing between fields */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* keeps even space regardless of input type */
+}
+
+.form-group {
+  width: 100%;
+  margin: 0; /* remove any default margin */
+}
+
+.form-input {
+  box-sizing: border-box;
+  height: 44px; /* set same height for all inputs */
+  line-height: 1.4;
+}
+
+/* === RESPONSIVE REWORK === */
+
+/* Tablet and below - stack layout */
+@media (max-width: 992px) {
+  .register-wrapper {
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    padding: 20px 0;
+  }
+
+  .big-company-logo {
+    width: 100%;
+    height: auto;
+    padding: 20px 0;
+    margin: 0;
+    text-align: center;
+  }
+
+  .big-logo-icon {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 15px auto;
+  }
+
+  .company-logo-img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .big-logo-title {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .big-logo-subtitle {
+    font-size: 1rem;
+  }
+
+  .register-card {
+    width: 100%;
+    padding: 15px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    margin: 0 auto;
+  }
+}
+
+/* Mobile and small screens */
+@media (max-width: 576px) {
+  .big-logo-icon {
+    width: 150px;
+    height: 150px;
+  }
+
+  .company-logo-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .big-logo-title {
+    font-size: 1.6rem;
+  }
+
+  .register-title {
+    font-size: 1.5rem;
+  }
+
+  .form-container {
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .form-input {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  .submit-button {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 400px) {
+  .big-logo-icon {
+    width: 130px;
+    height: 130px;
+  }
+
+  .company-logo-img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .big-logo-title {
+    font-size: 1.4rem;
+  }
+}
